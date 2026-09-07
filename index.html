@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forget-Not Planner 🌸</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="8PxEy8M5_k_IzsjZGvIzwPWWD2c_-s7J7z1TTJnVEHU" />
+<style>
+body{
+font-family:Arial;
+margin:0;
+text-align:center;
+background:linear-gradient(135deg,#bcdcff,#eef6ff);
+}
+
+.container{
+width:90%;
+max-width:480px;
+margin:auto;
+margin-top:50px;
+padding:25px;
+border-radius:18px;
+background:rgba(255,255,255,0.9);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.menu-icon{
+position:fixed;
+top:15px;
+right:20px;
+font-size:30px;
+cursor:pointer;
+background:white;
+padding:8px 12px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.dropdown{
+display:none;
+position:fixed;
+top:60px;
+right:20px;
+background:white;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+padding:10px;
+}
+
+.dropdown button{
+display:block;
+width:160px;
+margin:5px 0;
+padding:8px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button{
+padding:8px 12px;
+margin:5px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.add{background:#27ae60;color:white;}
+.icon-btn{
+font-size:24px;
+background:#ffb6c1;
+color:white;
+border-radius:50%;
+width:50px;
+height:50px;
+}
+
+ul{padding:0;}
+
+li{
+list-style:none;
+background:#f7f9ff;
+margin:10px;
+padding:12px;
+border-radius:10px;
+text-align:left;
+}
+
+li.done{
+text-decoration:line-through;
+color:gray;
+}
+
+.priority{
+border-left:6px solid red;
+}
+
+.date{
+font-size:12px;
+color:#666;
+}
+
+.progress{
+height:10px;
+background:#ddd;
+border-radius:10px;
+margin-top:10px;
+}
+
+.bar{
+height:10px;
+background:#4CAF50;
+width:0%;
+border-radius:10px;
+}
+
+.flower{
+position:fixed;
+font-size:22px;
+opacity:0.35;
+animation:float 16s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-100vh);}
+}
+
+.darkmode{
+background:#1e1e1e;
+color:white;
+}
+
+.darkmode li{
+background:#333;
+}
+
+.motto{
+font-style:italic;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+<div id="dropdownMenu" class="dropdown">
+<button onclick="newList()">🆕 New List</button>
+<button onclick="shareList()">📤 Share List</button>
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+<button onclick="showStats()">📊 Stats</button>
+<button onclick="aboutApp()">ℹ️ About</button>
+</div>
+
+<div class="container">
+
+<button class="icon-btn" onclick="touchMeNot()">🌸</button>
+
+<h1>Forget-Not Planner</h1>
+<p class="motto">Tiny Forget-Me-Not, Mighty Goals</p>
+
+<input id="taskInput" placeholder="Enter task">
+<input type="date" id="dueDate">
+
+<select id="priority">
+<option value="normal">Normal</option>
+<option value="important">Important ⭐</option>
+</select>
+
+<br>
+
+<button class="add" onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="counter">0 tasks</p>
+
+</div>
+
+<script>
+
+let list=document.getElementById("taskList")
+
+function toggleMenu(){
+let menu=document.getElementById("dropdownMenu")
+menu.style.display = menu.style.display==="block"?"none":"block"
+}
+
+function touchMeNot(){
+alert("Welcome to the land of Forget-Me-Not 🌸")
+}
+
+function addTask(){
+let task=document.getElementById("taskInput").value
+let date=document.getElementById("dueDate").value
+let priority=document.getElementById("priority").value
+
+if(task==="") return
+
+let li=document.createElement("li")
+
+if(priority==="important") li.classList.add("priority")
+
+li.innerHTML = task + (date ? "<div class='date'>Due: " + date + "</div>" : "")
+
+li.onclick=function(){
+li.classList.toggle("done")
+save()
+}
+
+let del=document.createElement("button")
+del.textContent="❌"
+
+del.onclick=function(e){
+e.stopPropagation()
+li.remove()
+save()
+}
+
+li.appendChild(del)
+list.appendChild(li)
+
+document.getElementById("taskInput").value=""
+document.getElementById("dueDate").value=""
+
+save()
+}
+
+function newList(){
+list.innerHTML=""
+save()
+}
+
+function shareList(){
+let tasks=document.querySelectorAll("#taskList li")
+let text="🌸 Forget-Not List\n\n"
+
+tasks.forEach(t=>{
+text += t.firstChild.textContent + "\n"
+})
+
+navigator.clipboard.writeText(text)
+alert("List copied! Share anywhere.")
+}
+
+function showStats(){
+alert(document.getElementById("counter").textContent)
+}
+
+function aboutApp(){
+alert("Forget-Not Planner 🌸\n\nTiny Forget-Me-Not, Mighty Goals")
+}
+
+function toggleDark(){
+document.body.classList.toggle("darkmode")
+localStorage.setItem("darkMode", document.body.classList.contains("darkmode"))
+}
+
+function save(){
+localStorage.setItem("forgetNotTasks",list.innerHTML)
+updateStats()
+}
+
+function load(){
+list.innerHTML=localStorage.getItem("forgetNotTasks")||""
+
+if(localStorage.getItem("darkMode")==="true"){
+document.body.classList.add("darkmode")
+}
+
+updateStats()
+}
+
+function updateStats(){
+let tasks=document.querySelectorAll("#taskList li")
+let done=document.querySelectorAll(".done")
+
+let percent=tasks.length?(done.length/tasks.length)*100:0
+
+document.getElementById("counter").textContent=
+done.length+" of "+tasks.length+" completed"
+
+document.getElementById("bar").style.width=percent+"%"
+}
+
+document.getElementById("taskInput")
+.addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+addTask()
+}
+})
+
+load()
+
+</script>
+
+<div class="flower" style="left:10%">🌸</div>
+<div class="flower" style="left:35%">🌼</div>
+<div class="flower" style="left:60%">🌸</div>
+<div class="flower" style="left:80%">🌼</div>
+
+</body>
+</html>

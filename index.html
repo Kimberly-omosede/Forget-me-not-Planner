@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forget-Me-Not Planner 🌸 — Never forget what matters</title>
+  
+  <meta name="description" content="An extraordinary, luxury, feminine and intelligent personal productivity web application. Plan days, build habits, achieve goals and cultivate mindfulness.">
+  <meta name="theme-color" content="#8372b6">
+
+  <!-- Google Fonts: Editorial luxury typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Animated Floating Floral Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div id="sidebar-mobile-overlay" class="sidebar-mobile-overlay" onclick="window.App.closeMobileSidebar()"></div>
+
+  <!-- App Main Wrapper -->
+  <div id="app">
+
+    <!-- ==========================================================================
+         SIDEBAR NAVIGATION
+         ========================================================================== -->
+    <aside id="app-sidebar" class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-badge" onclick="window.App.navigateTo('dashboard')">
+          <div class="brand-icon-wrap">
+            🌸
+          </div>
+          <div class="brand-text-wrap">
+            <span class="brand-name">Forget-Me-Not</span>
+            <span class="brand-motto">Never forget what matters</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-nav-container">
+        <!-- Main Section -->
+        <div class="nav-group-title">Overview</div>
+        <div class="nav-list">
+          <button class="nav-item-btn active" data-target="dashboard">
+            <span class="nav-icon">✨</span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+          <button class="nav-item-btn" data-target="tasks">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">Task Manager</span>
+            <span id="sidebar-tasks-badge" class="nav-badge" style="display: none;">0</span>
+          </button>
+        </div>
+
+        <!-- Planning Centre -->
+        <div class="nav-group-title">Planning Centre</div>
+        <div class="nav-list">
+          <button class="nav-item-btn" data-target="daily-planner">
+            <span class="nav-icon">☀️</span>
+            <span class="nav-label">Daily Planner</span>
+          </button>
+          <button class="nav-item-btn" data-target="weekly-planner">
+            <span class="nav-icon">🗓️</span>
+            <span class="nav-label">Weekly Spread</span>
+          </button>
+          <button class="nav-item-btn" data-target="calendar">
+            <span class="nav-icon">📆</span>
+            <span class="nav-label">Monthly Calendar</span>
+          </button>
+          <button class="nav-item-btn" data-target="assignments">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-label">Assignment Tracker</span>
+          </button>
+          <button class="nav-item-btn" data-target="study-timetable">
+            <span class="nav-icon">🏛️</span>
+            <span class="nav-label">Study Timetable</span>
+          </button>
+          <button class="nav-item-btn" data-target="habits">
+            <span class="nav-icon">🌿</span>
+            <span class="nav-label">Habit Tracker</span>
+          </button>
+          <button class="nav-item-btn" data-target="goals">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">Goal-Setting Centre</span>
+          </button>
+          <button class="nav-item-btn" data-target="journal">
+            <span class="nav-icon">✍️</span>
+            <span class="nav-label">Personal Journal</span>
+          </button>
+        </div>
+
+        <!-- Intelligent Focus & Productivity -->
+        <div class="nav-group-title">Intelligence & Growth</div>
+        <div class="nav-list">
+          <button class="nav-item-btn" data-target="pomodoro">
+            <span class="nav-icon">⏱️</span>
+            <span class="nav-label">Pomodoro Focus</span>
+          </button>
+          <button class="nav-item-btn" data-target="challenges">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-label">Challenges & Badges</span>
+          </button>
+          <button class="nav-item-btn" data-target="analytics">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Productivity Analytics</span>
+          </button>
+        </div>
+
+        <!-- Settings -->
+        <div class="nav-group-title">Personalisation</div>
+        <div class="nav-list">
+          <button class="nav-item-btn" data-target="settings">
+            <span class="nav-icon">🎨</span>
+            <span class="nav-label">Themes & Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- User Profile Card -->
+      <div class="sidebar-footer" style="flex-direction: column; align-items: stretch; gap: 0.6rem;">
+        <div class="sidebar-profile-card" onclick="window.App.navigateTo('settings')">
+          <div id="sidebar-user-avatar" class="user-avatar">🌸</div>
+          <div class="user-details">
+            <span id="sidebar-user-name" class="user-name">Guest</span>
+            <span id="sidebar-user-role" class="user-role">Not Signed In</span>
+          </div>
+        </div>
+        <button id="sidebar-signin-btn" class="btn btn-primary btn-sm" style="width: 100%; font-size: 0.82rem;" onclick="window.AuthManager.openAuthModal('signin')">
+          Sign In / Sign Up
+        </button>
+        <button id="sidebar-signout-btn" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 0.82rem; display: none;" onclick="window.AuthManager.signOut()">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==========================================================================
+         MAIN WRAPPER & TOPBAR
+         ========================================================================== -->
+    <div class="main-wrapper">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="btn-sidebar-toggle" onclick="window.App.toggleSidebar()" title="Toggle Sidebar">
+            ☰
+          </button>
+
+          <!-- Global Quick Search -->
+          <div class="global-search-wrap">
+            <span class="search-icon-pos">🔍</span>
+            <input type="text" id="global-search-input" class="search-input" placeholder="Search tasks, notes, habits...">
+            <span class="search-shortcut-badge">⌘K</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Prominent Sign In & Sign Up Buttons -->
+          <div id="header-auth-buttons" class="header-auth-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="window.AuthManager.openAuthModal('signin')">
+              Sign In
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="window.AuthManager.openAuthModal('signup')">
+              Sign Up
+            </button>
+          </div>
+
+          <!-- Header User Profile Pill (Visible when logged in) -->
+          <div id="header-user-profile" class="header-user-profile" onclick="window.AuthManager.toggleAccountFlyout()" style="display: none;" title="Account Menu">
+            <div class="user-avatar" id="header-user-avatar" style="width: 28px; height: 28px; font-size: 0.85rem;">🌸</div>
+            <span class="user-pill-name" style="font-weight: 600; font-size: 0.84rem; color: var(--text-primary);">User</span>
+            <span style="font-size: 0.65rem; color: var(--text-muted); margin-left: 2px;">▼</span>
+          </div>
+
+          <!-- Live Clock Pill -->
+          <div class="clock-pill" onclick="window.App.navigateTo('daily-planner')" title="Live Time">
+            <span class="time-icon">⏰</span>
+            <span id="header-live-time" class="time-text">12:00:00 PM</span>
+          </div>
+
+          <!-- Active Streak Pill -->
+          <div class="streak-pill" onclick="window.App.navigateTo('challenges')" title="Daily Streak">
+            <span class="streak-icon">🔥</span>
+            <span id="header-streak-count">1d</span>
+          </div>
+
+          <!-- Level Badge Pill -->
+          <div class="level-badge-pill" onclick="window.App.navigateTo('challenges')" title="XP Level">
+            <span>✨</span>
+            <span id="header-level-title">Lvl 1 · Gentle Seedling</span>
+          </div>
+
+          <!-- Notification Bell -->
+          <button id="header-notifications-btn" class="header-icon-btn" onclick="window.App.toggleNotifications()" title="Notifications">
+            🔔
+            <span id="notifications-badge-dot" class="badge-dot" style="display: none;"></span>
+          </button>
+
+          <!-- Quick Theme Switcher Pill -->
+          <button class="header-icon-btn" onclick="window.SettingsManager.toggleDarkMode()" title="Toggle Dark/Light Mode">
+            🌓
+          </button>
+        </div>
+      </header>
+
+      <!-- Account Dropdown Flyout -->
+      <div id="account-flyout" class="flyout-panel" style="width: 280px;">
+        <div class="flyout-header">
+          <h4 id="flyout-user-name">My Account</h4>
+          <span class="badge badge-lavender" id="flyout-user-role">Planner</span>
+        </div>
+        <div id="flyout-user-email" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.8rem;"></div>
+        <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+          <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start;" onclick="window.App.navigateTo('settings'); document.getElementById('account-flyout').classList.remove('show');">
+            ⚙️ Account & Settings
+          </button>
+          <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start; color: var(--status-urgent);" onclick="window.AuthManager.signOut()">
+            🚪 Sign Out
+          </button>
+          <button class="btn btn-ghost btn-sm" style="width: 100%; justify-content: flex-start; color: var(--status-urgent); font-size: 0.78rem;" onclick="window.AuthManager.openDeleteModal()">
+            🗑️ Delete Account
+          </button>
+        </div>
+      </div>
+
+      <!-- Notifications Flyout Dropdown -->
+      <div id="notifications-flyout" class="flyout-panel">
+        <div class="flyout-header">
+          <h4>Notifications</h4>
+          <span style="font-size: 0.75rem; color: var(--gold); font-weight: 600;">🌸 Forget-Me-Not</span>
+        </div>
+        <div id="notifications-list-container" class="notifications-list"></div>
+      </div>
+
+      <!-- ==========================================================================
+           PAGE SECTIONS CONTENT AREA
+           ========================================================================== -->
+      <main class="page-content-area">
+
+        <!-- ======================================================================
+             SECTION 1: SMART DASHBOARD
+             ====================================================================== -->
+        <section id="section-dashboard" class="page-section active">
+          <!-- Hero Card -->
+          <div class="glass-panel dashboard-hero-card">
+            <div class="hero-content">
+              <div>
+                <div class="hero-greeting-sub">
+                  <span>🌸</span> Forget-Me-Not Sanctuary
+                </div>
+                <h1 id="hero-greeting-title" class="hero-title">
+                  Good day, <span class="gold-text">Friend</span> 🌸
+                </h1>
+                <p style="font-size: 1.05rem; color: var(--text-secondary); max-width: 580px;">
+                  Make every day meaningful, organised and beautiful. Here is your productivity harmony for today.
+                </p>
+
+                <!-- Daily Quote Box -->
+                <div class="hero-quote-box">
+                  <div id="hero-quote-text" class="hero-quote-text">
+                    "Never forget what matters: the quiet beauty of a day lived with intention and grace."
+                  </div>
+                  <div class="hero-quote-author">
+                    <span id="hero-quote-author">— Forget-Me-Not Philosophy</span>
+                    <button class="btn-refresh-quote" onclick="window.App.refreshQuote()">
+                      ↻ New Quote
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                <div id="hero-live-date" class="hero-date-pill">
+                  Today
+                </div>
+                <div class="hero-quick-buttons">
+                  <button class="btn btn-primary btn-sm" onclick="window.TaskManager.openTaskModal()">
+                    <span>✨</span> New Task
+                  </button>
+                  <button class="btn btn-gold btn-sm" onclick="window.App.navigateTo('pomodoro'); window.PomodoroTimer.start();">
+                    <span>⏱️</span> Start Focus
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Petal AI Suggestions Box -->
+          <div id="petal-suggestions-card"></div>
+
+          <!-- Stats Overview Grid -->
+          <div class="stats-overview-grid">
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap lavender">📋</div>
+              <div class="stat-info">
+                <div class="stat-label">Tasks Completed</div>
+                <div id="dash-completed-tasks-count" class="stat-value">0 / 0</div>
+                <div class="stat-progress-bar">
+                  <div id="dash-tasks-progress-fill" class="stat-progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap gold">✨</div>
+              <div class="stat-info">
+                <div class="stat-label">Productivity Score</div>
+                <div id="dash-productivity-score" class="stat-value gold-text">0%</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">Weekly Harmony</div>
+              </div>
+            </div>
+
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap rose">🔥</div>
+              <div class="stat-info">
+                <div class="stat-label">Active Streak</div>
+                <div id="dash-streak-count" class="stat-value">1 Day</div>
+                <div id="dash-best-streak" style="font-size: 0.72rem; color: var(--gold); font-weight: 600; margin-top: 4px;">Personal Best: 1d</div>
+              </div>
+            </div>
+
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap sage">💧</div>
+              <div class="stat-info">
+                <div class="stat-label">Hydration Progress</div>
+                <div id="dash-water-count" class="stat-value">0 / 8</div>
+                <div id="dash-water-pct" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">0% of Daily Goal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Main Grid (Two Columns) -->
+          <div class="dashboard-main-grid">
+            <!-- Left Column: Today's Priorities & Hourly Timeline -->
+            <div class="dashboard-column">
+              <div class="glass-panel">
+                <div class="section-card-header">
+                  <h3><span>☀️</span> Today's Top Priorities</h3>
+                  <button class="btn btn-ghost btn-sm" onclick="window.App.navigateTo('daily-planner')">
+                    Open Daily Planner →
+                  </button>
+                </div>
+                <div class="section-card-body">
+                  <div id="dashboard-daily-priorities-list" class="daily-priorities-list"></div>
+                </div>
+              </div>
+
+              <!-- Quick Focus Pomodoro Card -->
+              <div class="glass-panel" style="padding: 1.6rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.1) 0%, rgba(203, 162, 88, 0.08) 100%);">
+                <div>
+                  <span class="badge badge-gold" style="margin-bottom: 0.4rem;">Focus Sanctuary</span>
+                  <h3 style="font-size: 1.25rem; margin-bottom: 0.3rem;">Ready for 25 Minutes of Flow?</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                    Block all distractions, listen to gentle ambient rain, and accomplish what matters.
+                  </p>
+                </div>
+                <button class="btn btn-primary" onclick="window.App.navigateTo('pomodoro'); window.PomodoroTimer.start();" style="flex-shrink: 0;">
+                  <span>⏱️</span> Enter Focus Mode
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Mini Calendar & Habit Quick Check -->
+            <div class="dashboard-column">
+              <!-- Mini Calendar -->
+              <div class="glass-panel" style="padding: 1.4rem;">
+                <div class="mini-cal-header">
+                  <div id="dashboard-mini-cal-month" class="mini-cal-title">November 2026</div>
+                  <button class="btn btn-ghost btn-sm" onclick="window.App.navigateTo('calendar')">
+                    Full Calendar →
+                  </button>
+                </div>
+                <div id="dashboard-mini-calendar-grid" class="mini-cal-grid"></div>
+              </div>
+
+              <!-- Habit Quick Check -->
+              <div class="glass-panel">
+                <div class="section-card-header">
+                  <h3><span>🌿</span> Daily Habits Checklist</h3>
+                  <button class="btn btn-ghost btn-sm" onclick="window.App.navigateTo('habits')">
+                    All Habits →
+                  </button>
+                </div>
+                <div class="section-card-body" style="padding: 1rem 1.4rem;">
+                  <div id="dashboard-habits-quick-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 2: ADVANCED TASK MANAGER
+             ====================================================================== -->
+        <section id="section-tasks" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Task Manager</h2>
+              <p>Organise deadlines, priorities, and reminders with effortless clarity.</p>
+            </div>
+            <button class="btn btn-primary" onclick="window.TaskManager.openTaskModal()">
+              <span>✨</span> New Task
+            </button>
+          </div>
+
+          <div class="tasks-toolbar glass-panel" style="padding: 1.2rem 1.6rem;">
+            <!-- View Tabs -->
+            <div class="tasks-views-tabs">
+              <button class="view-tab-btn active" data-view="today" onclick="window.TaskManager.setView('today')">
+                <span>Today</span>
+                <span id="count-view-today" class="view-tab-count">0</span>
+              </button>
+              <button class="view-tab-btn" data-view="upcoming" onclick="window.TaskManager.setView('upcoming')">
+                <span>Upcoming</span>
+                <span id="count-view-upcoming" class="view-tab-count">0</span>
+              </button>
+              <button class="view-tab-btn" data-view="overdue" onclick="window.TaskManager.setView('overdue')">
+                <span>Overdue</span>
+                <span id="count-view-overdue" class="view-tab-count">0</span>
+              </button>
+              <button class="view-tab-btn" data-view="completed" onclick="window.TaskManager.setView('completed')">
+                <span>Completed</span>
+                <span id="count-view-completed" class="view-tab-count">0</span>
+              </button>
+              <button class="view-tab-btn" data-view="all" onclick="window.TaskManager.setView('all')">
+                <span>All Tasks</span>
+                <span id="count-view-all" class="view-tab-count">0</span>
+              </button>
+            </div>
+
+            <!-- Category & Sort Filters -->
+            <div class="tasks-filter-bar">
+              <div class="tasks-category-chips">
+                <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Category:</span>
+                <button class="filter-chip active" data-cat="all" onclick="window.TaskManager.setCategory('all')">All</button>
+                <button class="filter-chip" data-cat="Work" onclick="window.TaskManager.setCategory('Work')">💼 Work</button>
+                <button class="filter-chip" data-cat="Study" onclick="window.TaskManager.setCategory('Study')">🎓 Study</button>
+                <button class="filter-chip" data-cat="Wellness" onclick="window.TaskManager.setCategory('Wellness')">🌿 Wellness</button>
+                <button class="filter-chip" data-cat="Creative" onclick="window.TaskManager.setCategory('Creative')">🎨 Creative</button>
+                <button class="filter-chip" data-cat="Personal" onclick="window.TaskManager.setCategory('Personal')">🌸 Personal</button>
+                <button class="filter-chip" data-cat="Finance" onclick="window.TaskManager.setCategory('Finance')">💳 Finance</button>
+              </div>
+
+              <div class="flex" style="align-items: center; gap: 0.6rem;">
+                <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Sort:</span>
+                <select class="form-select" style="padding: 0.35rem 0.8rem; font-size: 0.82rem; width: 140px;" onchange="window.TaskManager.setSort(this.value)">
+                  <option value="dueDate">Due Date</option>
+                  <option value="priority">Priority</option>
+                  <option value="title">Title (A-Z)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks List Container -->
+          <div id="tasks-list-container"></div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 3: DAILY PLANNER
+             ====================================================================== -->
+        <section id="section-daily-planner" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Daily Planner</h2>
+              <p>Time-block your day, cultivate hydration, gratitude, and evening reflection.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="window.App.navigateTo('weekly-planner')">
+              View Weekly Spread →
+            </button>
+          </div>
+
+          <!-- Top Banner: Non-negotiable priorities & Water tracker -->
+          <div class="daily-planner-banner">
+            <!-- Daily Top 3 -->
+            <div class="glass-panel daily-priorities-card">
+              <div class="flex-between">
+                <h3><span>🌸</span> Today's 3 Non-Negotiables</h3>
+                <span class="badge badge-gold">Essential Focus</span>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Anchor your day by achieving these three essential commitments.
+              </p>
+              <div id="daily-priorities-list" class="daily-priorities-list"></div>
+            </div>
+
+            <!-- Daily Wellness & Hydration Tracker -->
+            <div class="glass-panel daily-wellness-card">
+              <div class="flex-between">
+                <h3><span>💧</span> Water Intake Tracker</h3>
+                <span id="water-count-label" class="badge badge-lavender">5 of 8 Glasses (62%)</span>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+                Tap each water droplet to hydrate. 8 glasses = pure glow!
+              </p>
+              <div class="water-tracker-wrap" style="margin-top: 1.2rem;">
+                <div id="water-glasses-row" class="water-glasses-row"></div>
+              </div>
+
+              <!-- Daily Gratitude Prompt -->
+              <div style="margin-top: 1.4rem;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--gold);">✨ 3 Things I'm Grateful For Today</h4>
+                <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                  <input type="text" class="form-input gratitude-input-field" placeholder="1. What brought you peace this morning?" onchange="window.DailyPlanner.saveGratitude(0, this.value)">
+                  <input type="text" class="form-input gratitude-input-field" placeholder="2. A kind word or supportive interaction..." onchange="window.DailyPlanner.saveGratitude(1, this.value)">
+                  <input type="text" class="form-input gratitude-input-field" placeholder="3. A simple sensory delight..." onchange="window.DailyPlanner.saveGratitude(2, this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hourly Time Blocking & Reflection -->
+          <div class="dashboard-main-grid">
+            <div class="glass-panel" style="padding: 1.8rem;">
+              <div class="flex-between" style="margin-bottom: 1.2rem;">
+                <h3><span>⏰</span> Hourly Schedule Matrix (06:00 – 22:00)</h3>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Tap any slot to schedule</span>
+              </div>
+              <div id="daily-hourly-schedule" class="hourly-schedule-container"></div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.8rem; display: flex; flex-direction: column;">
+              <h3><span>🌙</span> Evening Mindful Reflection</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
+                How did today unfold? What brought you pride, and what can you release with peace?
+              </p>
+              <textarea id="daily-reflection-text" class="form-textarea" style="flex: 1; min-height: 280px; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6;" 
+                        placeholder="Write your evening thoughts here..." 
+                        oninput="window.DailyPlanner.saveReflection(this.value)"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 4: WEEKLY PLANNER
+             ====================================================================== -->
+        <section id="section-weekly-planner" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Weekly Planner Spread</h2>
+              <p>A panoramic 7-day visual spread to map your intentions and commitments.</p>
+            </div>
+            <div class="flex" style="gap: 0.6rem;">
+              <button class="btn btn-secondary btn-sm" onclick="window.WeeklyPlanner.changeWeek(-1)">◀ Prev Week</button>
+              <button class="btn btn-secondary btn-sm" onclick="window.WeeklyPlanner.setToday()">Today</button>
+              <button class="btn btn-secondary btn-sm" onclick="window.WeeklyPlanner.changeWeek(1)">Next Week ▶</button>
+            </div>
+          </div>
+
+          <!-- Weekly Focus & Range Banner -->
+          <div class="glass-panel" style="padding: 1.4rem 1.8rem; margin-bottom: 1.5rem;">
+            <div class="flex-between" style="margin-bottom: 0.6rem;">
+              <span id="weekly-range-label" style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--primary);">
+                This Week's Horizon
+              </span>
+              <span class="badge badge-gold">Weekly Intentions</span>
+            </div>
+            <input type="text" id="weekly-focus-input" class="form-input" style="font-family: var(--font-serif); font-style: italic; font-size: 1.05rem;" 
+                   placeholder="Define your overarching theme for this week..." 
+                   onchange="window.WeeklyPlanner.saveWeeklyFocus(this.value)">
+          </div>
+
+          <!-- 7-Day Spread Container -->
+          <div id="weekly-spread-container" class="weekly-spread-grid"></div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 5: MONTHLY CALENDAR
+             ====================================================================== -->
+        <section id="section-calendar" class="page-section">
+          <div class="glass-panel calendar-container">
+            <div class="calendar-top-bar">
+              <div class="calendar-title-wrap">
+                <h2 id="calendar-month-title" class="calendar-month-title">November 2026</h2>
+                <span class="badge badge-lavender">Full Overview</span>
+              </div>
+              <div class="flex" style="gap: 0.6rem;">
+                <button class="btn btn-secondary btn-sm" onclick="window.CalendarModule.prevMonth()">◀ Prev</button>
+                <button class="btn btn-secondary btn-sm" onclick="window.CalendarModule.goToToday()">Today</button>
+                <button class="btn btn-secondary btn-sm" onclick="window.CalendarModule.nextMonth()">Next ▶</button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays-row">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+
+            <div id="calendar-cells-grid" class="calendar-cells-grid"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 6: ASSIGNMENT TRACKER
+             ====================================================================== -->
+        <section id="section-assignments" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Assignment Tracker</h2>
+              <p>Keep courses, weights, deadlines, and grades systematically organized.</p>
+            </div>
+            <button class="btn btn-primary" onclick="window.AcademicHub.openAddAssignmentModal()">
+              <span>🎓</span> Add Assignment
+            </button>
+          </div>
+
+          <!-- Academic Metrics Row -->
+          <div class="academic-stats-row">
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap lavender">📚</div>
+              <div class="stat-info">
+                <div class="stat-label">Pending Deliverables</div>
+                <div id="academic-pending-count" class="stat-value">3</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap rose">⏰</div>
+              <div class="stat-info">
+                <div class="stat-label">Due Within 7 Days</div>
+                <div id="academic-urgent-count" class="stat-value">2</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap gold">🏆</div>
+              <div class="stat-info">
+                <div class="stat-label">Average Graded Score</div>
+                <div id="academic-avg-grade" class="stat-value gold-text">96%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assignments Table -->
+          <div class="glass-panel" style="padding: 1.5rem; overflow-x: auto;">
+            <table class="assignments-table">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Assignment Title</th>
+                  <th>Weight</th>
+                  <th>Due Date</th>
+                  <th>Priority</th>
+                  <th>Status & Grade</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="assignments-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 7: STUDY TIMETABLE
+             ====================================================================== -->
+        <section id="section-study-timetable" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Weekly Study Timetable</h2>
+              <p>Organise classes, lectures, laboratory hours, and deep study sessions.</p>
+            </div>
+            <div class="flex" style="align-items: center; gap: 1rem;">
+              <span id="study-total-sessions" class="badge badge-lavender">7 blocks scheduled</span>
+              <button class="btn btn-primary btn-sm" onclick="window.AcademicHub.openAddBlockModal('Monday')">
+                + Add Session
+              </button>
+            </div>
+          </div>
+
+          <div id="study-timetable-grid" class="weekly-spread-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"></div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 8: HABIT TRACKER
+             ====================================================================== -->
+        <section id="section-habits" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Habit Tracker</h2>
+              <p>Cultivate daily rituals of mindfulness, wellness, learning, and fitness.</p>
+            </div>
+            <button class="btn btn-primary" onclick="window.HabitTracker.openAddHabitModal()">
+              <span>🌱</span> New Habit
+            </button>
+          </div>
+
+          <div class="glass-panel habits-overview-card flex-between">
+            <div>
+              <h3>Daily Consistency Rhythm</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Streaks are flowers that bloom with daily care. Tap each day's circle to mark completion.
+              </p>
+            </div>
+            <div class="flex" style="gap: 1.5rem;">
+              <div style="text-align: right;">
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Today's Rate</div>
+                <div id="habits-today-rate" class="gold-text" style="font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700;">67%</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Active Habits</div>
+                <div id="habits-active-count" style="font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--primary);">6</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="habits-list-container"></div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 9: GOAL-SETTING CENTRE
+             ====================================================================== -->
+        <section id="section-goals" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Goal-Setting Centre</h2>
+              <p>Clarify your vision, anchor your "why", and break big dreams into achievable milestones.</p>
+            </div>
+            <button class="btn btn-primary" onclick="window.GoalSettingCentre.openGoalModal()">
+              <span>🎯</span> Create New Goal
+            </button>
+          </div>
+
+          <!-- Category filter chips -->
+          <div class="tasks-category-chips" style="margin-bottom: 1.2rem;">
+            <button class="filter-chip goal-filter-chip active" data-cat="all" onclick="window.GoalSettingCentre.filterCategory('all')">All Goals</button>
+            <button class="filter-chip goal-filter-chip" data-cat="Career" onclick="window.GoalSettingCentre.filterCategory('Career')">💼 Career</button>
+            <button class="filter-chip goal-filter-chip" data-cat="Academic" onclick="window.GoalSettingCentre.filterCategory('Academic')">🎓 Academic</button>
+            <button class="filter-chip goal-filter-chip" data-cat="Personal" onclick="window.GoalSettingCentre.filterCategory('Personal')">🌸 Personal</button>
+            <button class="filter-chip goal-filter-chip" data-cat="Wellness" onclick="window.GoalSettingCentre.filterCategory('Wellness')">🌿 Wellness</button>
+          </div>
+
+          <div id="goals-grid-container" class="goals-grid"></div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 10: NOTES & PERSONAL JOURNAL
+             ====================================================================== -->
+        <section id="section-journal" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.2rem;">
+            <div>
+              <h2>Personal Journal & Notes</h2>
+              <p>A tranquil sanctuary for thoughts, creative sparks, and mindful entries.</p>
+            </div>
+            <div class="flex" style="gap: 0.6rem;">
+              <button class="btn btn-secondary btn-sm" onclick="window.JournalModule.exportCurrentEntry()">
+                📋 Copy Text
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="window.JournalModule.createEntry()">
+                <span>✍️</span> New Entry
+              </button>
+            </div>
+          </div>
+
+          <div class="journal-container-layout">
+            <!-- Sidebar: Entries List & Search -->
+            <div class="glass-panel" style="padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem;">
+              <input type="text" class="form-input" placeholder="Search entries..." 
+                     oninput="window.JournalModule.searchQuery = this.value; window.JournalModule.render();">
+
+              <div id="journal-entries-sidebar" class="journal-sidebar-list"></div>
+            </div>
+
+            <!-- Main Editor Pane -->
+            <div class="glass-panel journal-editor-panel">
+              <div class="flex-between">
+                <input type="text" id="journal-editor-title" class="journal-title-input" 
+                       placeholder="Title of this page..." 
+                       oninput="window.JournalModule.updateCurrentTitle(this.value)">
+                
+                <div class="flex" style="gap: 0.5rem;">
+                  <button id="journal-pin-btn" class="btn btn-secondary btn-sm" onclick="window.JournalModule.togglePinCurrentEntry()">
+                    📍 Pin
+                  </button>
+                  <button class="btn btn-danger btn-sm" onclick="window.JournalModule.deleteCurrentEntry()">
+                    🗑️ Delete
+                  </button>
+                </div>
+              </div>
+
+              <!-- Metadata Bar -->
+              <div class="journal-meta-bar">
+                <span id="journal-editor-date" style="font-size: 0.78rem; color: var(--gold); font-weight: 600;"></span>
+                
+                <select id="journal-editor-mood" class="form-select" style="width: 160px; padding: 0.3rem 0.6rem; font-size: 0.8rem;" 
+                        onchange="window.JournalModule.updateCurrentMood(this.value)">
+                  <option value="✨ Inspired">✨ Inspired</option>
+                  <option value="🌸 Joyful">🌸 Joyful</option>
+                  <option value="🌿 Serene">🌿 Serene</option>
+                  <option value="☕ Productive">☕ Productive</option>
+                  <option value="💭 Reflective">💭 Reflective</option>
+                  <option value="🌧️ Low Energy">🌧️ Low Energy</option>
+                </select>
+
+                <span id="journal-editor-wordcount" style="font-size: 0.78rem; color: var(--text-muted); margin-left: auto;"></span>
+              </div>
+
+              <textarea id="journal-editor-body" class="journal-textarea-body" 
+                        placeholder="Write freely..." 
+                        oninput="window.JournalModule.updateCurrentBody(this.value)"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 11: POMODORO FOCUS TIMER
+             ====================================================================== -->
+        <section id="section-pomodoro" class="page-section">
+          <div class="glass-panel pomodoro-card-center">
+            <span class="badge badge-gold" style="margin-bottom: 0.8rem;">Mindful Productivity</span>
+            <h2>Pomodoro Focus Timer</h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Immerse yourself into deep flow. Pair with synthesized ambient soundscapes.
+            </p>
+
+            <!-- Mode Selector -->
+            <div class="pomodoro-modes-bar">
+              <button class="pomodoro-mode-btn active" data-mode="focus" onclick="window.PomodoroTimer.setMode('focus')">
+                Focus (25m)
+              </button>
+              <button class="pomodoro-mode-btn" data-mode="shortBreak" onclick="window.PomodoroTimer.setMode('shortBreak')">
+                Short Break (5m)
+              </button>
+              <button class="pomodoro-mode-btn" data-mode="longBreak" onclick="window.PomodoroTimer.setMode('longBreak')">
+                Long Break (15m)
+              </button>
+            </div>
+
+            <!-- Circular SVG Progress Timer -->
+            <div class="timer-ring-wrapper">
+              <svg class="timer-svg" width="280" height="280" viewBox="0 0 280 280">
+                <defs>
+                  <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--primary)" />
+                    <stop offset="60%" stop-color="var(--secondary)" />
+                    <stop offset="100%" stop-color="var(--gold)" />
+                  </linearGradient>
+                </defs>
+                <circle class="timer-circle-bg" cx="140" cy="140" r="120" />
+                <circle id="timer-progress-svg-circle" class="timer-circle-progress" cx="140" cy="140" r="120"
+                        stroke-dasharray="753.98" stroke-dashoffset="0" />
+              </svg>
+
+              <div class="timer-center-display">
+                <div id="timer-time-display" class="timer-digits">25:00</div>
+                <div id="timer-phase-label" class="timer-phase-label">Deep Focus</div>
+              </div>
+            </div>
+
+            <!-- Controls Row -->
+            <div class="timer-controls-row">
+              <button class="btn btn-secondary btn-icon-only" onclick="window.PomodoroTimer.reset()" title="Reset Timer">
+                ↺
+              </button>
+              <button id="timer-start-btn" class="btn btn-primary btn-lg" onclick="window.PomodoroTimer.toggleStart()">
+                <span>▶</span> Begin Focus
+              </button>
+              <button class="btn btn-secondary btn-icon-only" onclick="window.PomodoroTimer.skip()" title="Skip Phase">
+                ⏭
+              </button>
+            </div>
+
+            <!-- Task Binding Selector -->
+            <div style="max-width: 360px; margin: 0 auto;">
+              <select id="timer-task-select" class="form-select" onchange="window.PomodoroTimer.onSelectTask(this.value)"></select>
+            </div>
+
+            <!-- Ambient Soundscapes Generator -->
+            <div class="ambient-sounds-panel">
+              <div class="flex-between">
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">
+                  🎧 Synthesized Ambient Soundscapes
+                </span>
+                <span style="font-size: 0.72rem; color: var(--gold); font-weight: 600;">Pure Web Audio</span>
+              </div>
+              <div class="ambient-tracks-grid">
+                <button class="ambient-track-btn" data-sound="rain" onclick="window.PomodoroTimer.toggleAmbient('rain')">
+                  <span style="font-size: 1.4rem;">🌧️</span>
+                  <span>Gentle Rain</span>
+                </button>
+                <button class="ambient-track-btn" data-sound="breeze" onclick="window.PomodoroTimer.toggleAmbient('breeze')">
+                  <span style="font-size: 1.4rem;">🍃</span>
+                  <span>Forest Wind</span>
+                </button>
+                <button class="ambient-track-btn" data-sound="zen" onclick="window.PomodoroTimer.toggleAmbient('zen')">
+                  <span style="font-size: 1.4rem;">🧘</span>
+                  <span>Zen Drone</span>
+                </button>
+                <button class="ambient-track-btn" data-sound="cafe" onclick="window.PomodoroTimer.toggleAmbient('cafe')">
+                  <span style="font-size: 1.4rem;">☕</span>
+                  <span>Soft Cafe</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stats strip -->
+            <div class="flex-center" style="gap: 2rem; margin-top: 1.8rem; border-top: 1px solid var(--surface-border-subtle); padding-top: 1.2rem;">
+              <div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Sessions Today</span>
+                <div id="pomodoro-stat-sessions" class="gold-text" style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">2</div>
+              </div>
+              <div>
+                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Deep Focus Time</span>
+                <div id="pomodoro-stat-minutes" style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--primary);">50m</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 12: DAILY CHALLENGES & BADGES
+             ====================================================================== -->
+        <section id="section-challenges" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Challenges & Rewards</h2>
+              <p>Earn XP, level up your productivity journey, and unlock floral achievement badges.</p>
+            </div>
+            <span class="badge badge-gold">Gamified Excellence</span>
+          </div>
+
+          <!-- Daily Challenges Grid -->
+          <div id="challenges-grid-container" class="challenges-grid"></div>
+
+          <!-- Floral Badges Showcase -->
+          <div class="glass-panel" style="padding: 2rem 2.4rem;">
+            <div class="flex-between">
+              <div>
+                <h3><span>🏆</span> Floral Achievement Badges</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                  Each milestone in your life journey blossoms into a unique golden keepsake.
+                </p>
+              </div>
+            </div>
+            <div id="badges-grid-container" class="badges-showcase-grid"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 13: PRODUCTIVITY ANALYTICS
+             ====================================================================== -->
+        <section id="section-analytics" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Productivity Analytics</h2>
+              <p>Meaningful insights into your focus habits, completion ratios, and task categories.</p>
+            </div>
+            <span class="badge badge-lavender">Weekly Assessment</span>
+          </div>
+
+          <!-- Top Analytics Cards -->
+          <div class="stats-overview-grid">
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap gold">✨</div>
+              <div class="stat-info">
+                <div class="stat-label">Harmony Score</div>
+                <div id="analytics-score-big" class="stat-value gold-text">88</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap lavender">📋</div>
+              <div class="stat-info">
+                <div class="stat-label">Task Efficiency</div>
+                <div id="analytics-task-rate" class="stat-value">75%</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap rose">🌿</div>
+              <div class="stat-info">
+                <div class="stat-label">Habit Consistency</div>
+                <div id="analytics-habit-rate" class="stat-value">67%</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrap sage">⏱️</div>
+              <div class="stat-info">
+                <div class="stat-label">Focus Logged Today</div>
+                <div id="analytics-focus-time" class="stat-value">50m</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual SVG Charts -->
+          <div class="analytics-charts-grid">
+            <div class="glass-panel chart-card">
+              <div class="flex-between">
+                <h3><span>📊</span> 7-Day Completion Flow</h3>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Completed Tasks per Day</span>
+              </div>
+              <div id="analytics-bar-chart-container" class="svg-chart-container"></div>
+            </div>
+
+            <div class="glass-panel chart-card">
+              <div class="flex-between">
+                <h3><span>📁</span> Category Balance</h3>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Task Distribution</span>
+              </div>
+              <div id="analytics-donut-chart-container" class="svg-chart-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 14: SETTINGS & PERSONALISATION
+             ====================================================================== -->
+        <section id="section-settings" class="page-section">
+          <div class="flex-between" style="margin-bottom: 1.5rem;">
+            <div>
+              <h2>Personalisation & Settings</h2>
+              <p>Customise your planner themes, profile, ambient sounds, and data backups.</p>
+            </div>
+          </div>
+
+          <div class="settings-layout-grid">
+            <div class="glass-panel" style="padding: 1.2rem;">
+              <div class="settings-nav">
+                <button class="settings-nav-btn active">🎨 Themes & Aesthetics</button>
+                <button class="settings-nav-btn">👤 User Profile</button>
+                <button class="settings-nav-btn">💾 Backup & Restore</button>
+              </div>
+            </div>
+
+            <div class="glass-panel settings-content-card">
+              <!-- Palette Themes -->
+              <h3 style="margin-bottom: 0.4rem;">Curated Aesthetic Themes</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Select from our hand-crafted luxury palettes designed for peace and focus.
+              </p>
+
+              <div class="theme-palette-swatches">
+                <div class="theme-swatch-card active" data-theme="lavender" onclick="window.SettingsManager.setTheme('lavender')">
+                  <div class="theme-swatch-preview" style="background: linear-gradient(135deg, #8372b6, #e8a2a8);"></div>
+                  <span style="font-size: 0.8rem; font-weight: 600;">Forget-Me-Not</span>
+                </div>
+                <div class="theme-swatch-card" data-theme="rose" onclick="window.SettingsManager.setTheme('rose')">
+                  <div class="theme-swatch-preview" style="background: linear-gradient(135deg, #c96b7d, #fdf0f3);"></div>
+                  <span style="font-size: 0.8rem; font-weight: 600;">Rose Velvet</span>
+                </div>
+                <div class="theme-swatch-card" data-theme="gold" onclick="window.SettingsManager.setTheme('gold')">
+                  <div class="theme-swatch-preview" style="background: linear-gradient(135deg, #b88b4a, #faf3e8);"></div>
+                  <span style="font-size: 0.8rem; font-weight: 600;">Champagne</span>
+                </div>
+                <div class="theme-swatch-card" data-theme="sage" onclick="window.SettingsManager.setTheme('sage')">
+                  <div class="theme-swatch-preview" style="background: linear-gradient(135deg, #5c8c72, #edf4ef);"></div>
+                  <span style="font-size: 0.8rem; font-weight: 600;">Sage Blossom</span>
+                </div>
+                <div class="theme-swatch-card" data-theme="midnight" onclick="window.SettingsManager.setTheme('midnight')">
+                  <div class="theme-swatch-preview" style="background: linear-gradient(135deg, #171120, #b49ee8);"></div>
+                  <span style="font-size: 0.8rem; font-weight: 600;">Midnight Amethyst</span>
+                </div>
+                <div class="theme-swatch-card" data-theme="celestial" onclick="window.SettingsManager.setTheme('celestial')">
+                  <div class="theme-swatch-preview" style="background: linear-gradient(135deg, #0c121e, #86aff0);"></div>
+                  <span style="font-size: 0.8rem; font-weight: 600;">Celestial Navy</span>
+                </div>
+              </div>
+
+              <!-- Appearance Toggles -->
+              <h3 style="margin-top: 1.8rem; margin-bottom: 1rem;">Atmosphere & Display</h3>
+              <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <label class="switch-label">
+                  <div>
+                    <div style="font-weight: 600; font-size: 0.92rem;">Dark Mode</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">Switch between daylight ivory and midnight obsidian.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="settings-dark-switch" onchange="window.SettingsManager.toggleDarkMode(this.checked ? 'dark' : 'light')">
+                    <span class="slider"></span>
+                  </label>
+                </label>
+
+                <label class="switch-label">
+                  <div>
+                    <div style="font-weight: 600; font-size: 0.92rem;">Floating Floral Petals</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">Display gentle drifting petals across the background.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="settings-petals-switch" onchange="window.SettingsManager.togglePetals(this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </label>
+
+                <label class="switch-label">
+                  <div>
+                    <div style="font-weight: 600; font-size: 0.92rem;">Acoustic Audio Chimes</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">Play crystal chimes on task completion and singing bowls for focus.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="settings-sound-switch" onchange="window.SettingsManager.toggleSounds(this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </label>
+              </div>
+
+              <!-- Account & Security -->
+              <h3 style="margin-top: 2rem; margin-bottom: 0.6rem;">Account & Security</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Manage your credentials, sign in or out, or delete your account.
+              </p>
+              <div id="settings-account-details"></div>
+
+              <!-- User Profile Personalisation -->
+              <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Profile Identity</h3>
+              <div class="input-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="settings-profile-name" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Role / Academic Title</label>
+                  <input type="text" id="settings-profile-role" class="form-input">
+                </div>
+              </div>
+              <div class="input-row">
+                <div class="form-group">
+                  <label class="form-label">Personal Affirmation / Motto</label>
+                  <input type="text" id="settings-profile-motto" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Floral Avatar Emoji</label>
+                  <input type="text" id="settings-profile-avatar" class="form-input" style="width: 100px;">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="window.SettingsManager.saveProfile(
+                document.getElementById('settings-profile-name').value,
+                document.getElementById('settings-profile-role').value,
+                document.getElementById('settings-profile-motto').value,
+                document.getElementById('settings-profile-avatar').value
+              )">
+                Save Profile
+              </button>
+
+              <!-- Data Management -->
+              <h3 style="margin-top: 2.2rem; margin-bottom: 0.6rem;">Data Persistence & Backup</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+                All data is preserved in your browser's private local storage. Export an encrypted JSON backup to preserve your notes and achievements.
+              </p>
+              <div class="flex" style="gap: 0.8rem; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="window.SettingsManager.exportDataBackup()">
+                  💾 Export Backup JSON
+                </button>
+                <label class="btn btn-secondary" style="cursor: pointer;">
+                  📥 Import Backup
+                  <input type="file" accept=".json" style="display: none;" onchange="if(this.files[0]) window.SettingsManager.importDataBackup(this.files[0])">
+                </label>
+                <button class="btn btn-danger" onclick="window.SettingsManager.resetAllData()">
+                  ⚠️ Reset to Curated Sample Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================================================== -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-bottom-nav-inner">
+      <button class="mobile-nav-btn active" data-target="dashboard">
+        <span class="mobile-nav-icon">✨</span>
+        <span>Home</span>
+      </button>
+      <button class="mobile-nav-btn" data-target="tasks">
+        <span class="mobile-nav-icon">📋</span>
+        <span>Tasks</span>
+      </button>
+      <button class="mobile-nav-btn" data-target="daily-planner">
+        <span class="mobile-nav-icon">☀️</span>
+        <span>Daily</span>
+      </button>
+      <button class="mobile-nav-btn" data-target="pomodoro">
+        <span class="mobile-nav-icon">⏱️</span>
+        <span>Focus</span>
+      </button>
+      <button class="mobile-nav-btn" data-target="settings">
+        <span class="mobile-nav-icon">🎨</span>
+        <span>More</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       MODAL DIALOGS
+       ========================================================================== -->
+
+  <!-- 1. Task Modal -->
+  <div id="task-modal-backdrop" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="task-modal-title">Create New Task</h3>
+        <button class="modal-close-btn" onclick="window.TaskManager.closeTaskModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Task Title *</label>
+          <input type="text" id="modal-task-title" class="form-input" placeholder="e.g. Design editorial moodboard for Spring collection...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes & Description</label>
+          <textarea id="modal-task-notes" class="form-textarea" placeholder="Add context, subtasks, or helpful links..."></textarea>
+        </div>
+        <div class="input-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="modal-task-category" class="form-select">
+              <option value="Work">💼 Work</option>
+              <option value="Study">🎓 Study</option>
+              <option value="Wellness">🌿 Wellness</option>
+              <option value="Creative">🎨 Creative</option>
+              <option value="Personal">🌸 Personal</option>
+              <option value="Finance">💳 Finance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="modal-task-priority" class="form-select">
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="form-group">
+            <label class="form-label">Due Date</label>
+            <input type="date" id="modal-task-date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Due Time (Optional)</label>
+            <input type="time" id="modal-task-time" class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="modal-task-reminder">
+            <span class="checkmark">✓</span>
+            <span style="font-size: 0.88rem; font-weight: 500;">Set notification reminder for this deadline</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.TaskManager.closeTaskModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="window.TaskManager.saveModalTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Assignment Modal -->
+  <div id="assignment-modal-backdrop" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>Add Academic Assignment</h3>
+        <button class="modal-close-btn" onclick="window.AcademicHub.closeAddAssignmentModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-row">
+          <div class="form-group">
+            <label class="form-label">Course / Subject *</label>
+            <input type="text" id="modal-asg-course" class="form-input" placeholder="e.g. Psychology 301">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weight (%)</label>
+            <input type="number" id="modal-asg-weight" class="form-input" placeholder="25" min="1" max="100">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Assignment Title *</label>
+          <input type="text" id="modal-asg-title" class="form-input" placeholder="e.g. Cognitive Neuroscience Research Paper">
+        </div>
+        <div class="input-row">
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select id="modal-asg-type" class="form-select">
+              <option value="Research Paper">Research Paper</option>
+              <option value="Essay">Essay</option>
+              <option value="Project">Project</option>
+              <option value="Exam">Exam / Midterm</option>
+              <option value="Presentation">Presentation</option>
+              <option value="Lab Report">Lab Report</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="modal-asg-priority" class="form-select">
+              <option value="urgent">Urgent</option>
+              <option value="high" selected>High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Due Date</label>
+          <input type="date" id="modal-asg-date" class="form-input">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.AcademicHub.closeAddAssignmentModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="window.AcademicHub.saveAssignmentModal()">Add Assignment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Goal Modal -->
+  <div id="goal-modal-backdrop" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>Create Life Goal</h3>
+        <button class="modal-close-btn" onclick="window.GoalSettingCentre.closeGoalModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Goal Title *</label>
+          <input type="text" id="modal-goal-title" class="form-input" placeholder="e.g. Launch Botanical Design Portfolio Website...">
+        </div>
+        <div class="input-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="modal-goal-category" class="form-select">
+              <option value="Career">💼 Career</option>
+              <option value="Academic">🎓 Academic</option>
+              <option value="Personal">🌸 Personal</option>
+              <option value="Wellness">🌿 Wellness</option>
+              <option value="Financial">💳 Financial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Completion Date</label>
+            <input type="date" id="modal-goal-date" class="form-input">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Why This Matters (Inner Motivation)</label>
+          <textarea id="modal-goal-why" class="form-textarea" placeholder="Why does achieving this goal deeply fulfill you?"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Initial Milestones (Steps)</label>
+          <input type="text" id="modal-goal-m1" class="form-input" style="margin-bottom: 6px;" placeholder="Milestone 1...">
+          <input type="text" id="modal-goal-m2" class="form-input" style="margin-bottom: 6px;" placeholder="Milestone 2...">
+          <input type="text" id="modal-goal-m3" class="form-input" placeholder="Milestone 3...">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.GoalSettingCentre.closeGoalModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="window.GoalSettingCentre.saveGoalFromModal()">Create Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Calendar Day Detail Inspector Modal -->
+  <div id="day-detail-modal-backdrop" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="day-modal-title">Selected Date</h3>
+        <button class="modal-close-btn" onclick="window.CalendarModule.closeDayModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="day-modal-events-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.CalendarModule.closeDayModal()">Close</button>
+        <button class="btn btn-primary" onclick="window.CalendarModule.addEventOnSelectedDay()">+ Add Task on this Day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Authentication Modal (Sign In / Sign Up) -->
+  <div id="auth-modal-backdrop" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Sign In to Your Planner</h3>
+        <button class="modal-close-btn" onclick="window.AuthManager.closeAuthModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Auth Tabs: Sign In vs Sign Up -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.4rem; background: var(--surface-secondary); padding: 4px; border-radius: var(--radius-md);">
+          <button class="btn btn-sm auth-tab-btn active" data-tab="signin" style="flex: 1;" onclick="window.AuthManager.setAuthTab('signin')">
+            Sign In
+          </button>
+          <button class="btn btn-sm auth-tab-btn" data-tab="signup" style="flex: 1;" onclick="window.AuthManager.setAuthTab('signup')">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Error Message Banner -->
+        <div id="auth-error-msg" style="display: none; padding: 0.75rem 1rem; background: var(--status-urgent-bg); color: var(--status-urgent); border: 1px solid rgba(217, 83, 104, 0.3); border-radius: var(--radius-md); font-size: 0.85rem; margin-bottom: 1.2rem;"></div>
+
+        <!-- Sign In Form -->
+        <div id="auth-form-signin">
+          <div class="form-group">
+            <label class="form-label">Name or Email</label>
+            <input type="text" id="signin-identifier" class="form-input" placeholder="Enter your name or email">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="signin-password" class="form-input" placeholder="Enter your password">
+          </div>
+          <button class="btn btn-primary" style="width: 100%; margin-top: 0.8rem;" onclick="
+            const id = document.getElementById('signin-identifier').value;
+            const pw = document.getElementById('signin-password').value;
+            const res = window.AuthManager.signIn(id, pw);
+            if (!res.success) {
+              const err = document.getElementById('auth-error-msg');
+              err.textContent = res.message;
+              err.style.display = 'block';
+            }
+          ">
+            Sign In
+          </button>
+          <div style="text-align: center; margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted);">
+            New here? <a href="javascript:void(0)" onclick="window.AuthManager.setAuthTab('signup')" style="font-weight: 600;">Create an account</a>
+          </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="auth-form-signup" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" id="signup-name" class="form-input" placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email or Username *</label>
+            <input type="text" id="signup-email" class="form-input" placeholder="Enter your email or username">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" id="signup-password" class="form-input" placeholder="Create a password (min 4 characters)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Personal Motto / Focus (Optional)</label>
+            <input type="text" id="signup-motto" class="form-input" placeholder="e.g. Never forget what matters">
+          </div>
+          <button class="btn btn-primary" style="width: 100%; margin-top: 0.8rem;" onclick="
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const pw = document.getElementById('signup-password').value;
+            const motto = document.getElementById('signup-motto').value;
+            const res = window.AuthManager.signUp({ name, email, password: pw, motto });
+            if (!res.success) {
+              const err = document.getElementById('auth-error-msg');
+              err.textContent = res.message;
+              err.style.display = 'block';
+            }
+          ">
+            Create Account
+          </button>
+          <div style="text-align: center; margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted);">
+            Already have an account? <a href="javascript:void(0)" onclick="window.AuthManager.setAuthTab('signin')" style="font-weight: 600;">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Delete Account Confirmation Modal -->
+  <div id="delete-account-modal-backdrop" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 style="color: var(--status-urgent);">Delete Account</h3>
+        <button class="modal-close-btn" onclick="window.AuthManager.closeDeleteModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+          Are you sure you want to permanently delete your account: <strong id="delete-modal-user-email"></strong>?
+        </div>
+        <div style="padding: 0.85rem; background: var(--status-urgent-bg); border-radius: var(--radius-md); font-size: 0.82rem; color: var(--status-urgent); margin-bottom: 1.2rem; line-height: 1.4;">
+          ⚠️ <strong>Permanent Action:</strong> All your tasks, habits, assignments, goals, and journal notes will be permanently erased. This cannot be undone.
+        </div>
+        <div class="form-group">
+          <label class="form-label">Enter your account password to confirm:</label>
+          <input type="password" id="delete-modal-password" class="form-input" placeholder="Your password">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.AuthManager.closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="
+          const pw = document.getElementById('delete-modal-password').value;
+          const res = window.AuthManager.deleteAccount(pw);
+          if (!res.success) {
+            alert(res.message);
+          }
+        ">
+          Permanently Delete Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts: Store, Sound, Auth, Modules & App Orchestrator -->
+  <script src="js/store.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/daily-planner.js"></script>
+  <script src="js/weekly-planner.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/academic.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/ai-petal.js"></script>
+  <script src="js/settings.js"></script>
+
+</body>
+</html>

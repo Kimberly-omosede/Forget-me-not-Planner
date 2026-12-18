@@ -1,0 +1,275 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN & MOBILE ADAPTATIONS
+   ========================================================================== */
+
+/* Mobile Bottom Navigation Bar (hidden on desktop) */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--surface-solid);
+  border-top: 1px solid var(--surface-border);
+  z-index: 120;
+  padding: 0 1rem;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mobile-bottom-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.mobile-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex: 1;
+  padding: 6px 0;
+  transition: all var(--transition-fast);
+}
+
+.mobile-nav-btn.active {
+  color: var(--primary);
+}
+
+.mobile-nav-icon {
+  font-size: 1.25rem;
+}
+
+/* Sidebar collapsed state (desktop / tablet) */
+.app-sidebar.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+.app-sidebar.collapsed .brand-text-wrap,
+.app-sidebar.collapsed .nav-label,
+.app-sidebar.collapsed .nav-group-title,
+.app-sidebar.collapsed .nav-badge,
+.app-sidebar.collapsed .user-details {
+  display: none !important;
+}
+
+.app-sidebar.collapsed .sidebar-header {
+  padding: 1.4rem 0.8rem;
+  justify-content: center;
+}
+
+.app-sidebar.collapsed .nav-item-btn {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.app-sidebar.collapsed .sidebar-profile-card {
+  justify-content: center;
+}
+
+/* Backdrop for Mobile Sidebar */
+.sidebar-mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 45;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.sidebar-mobile-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   BREAKPOINTS
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (<= 1100px) */
+@media (max-width: 1100px) {
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-planner-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-container-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+/* Tablets (<= 880px) */
+@media (max-width: 880px) {
+  :root {
+    --sidebar-width: 250px;
+  }
+
+  .page-content-area {
+    padding: 1.5rem 1.4rem 5rem;
+  }
+
+  .app-header {
+    padding: 0 1.2rem;
+  }
+
+  .global-search-wrap {
+    width: 200px;
+  }
+
+  .global-search-wrap:focus-within {
+    width: 240px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .hero-quick-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .weekly-spread-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .settings-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-container-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+/* Mobile Devices (<= 640px) */
+@media (max-width: 640px) {
+  .mobile-bottom-nav {
+    display: block;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .global-search-wrap {
+    display: none;
+  }
+
+  .clock-pill .time-text {
+    font-size: 0.78rem;
+  }
+
+  .level-badge-pill {
+    display: none;
+  }
+
+  .stats-overview-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .stat-icon-wrap {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .stat-value {
+    font-size: 1.35rem;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .dashboard-hero-card {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .calendar-weekdays-row, .calendar-cells-grid {
+    font-size: 0.7rem;
+  }
+
+  .calendar-day-box {
+    min-height: 60px;
+    padding: 0.25rem;
+  }
+
+  .cal-date-number {
+    font-size: 0.75rem;
+    width: 18px;
+    height: 18px;
+  }
+
+  .timer-ring-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .timer-digits {
+    font-size: 2.6rem;
+  }
+
+  .ambient-tracks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flyout-panel {
+    right: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+  }
+
+  #toast-container {
+    right: 1rem;
+    left: 1rem;
+    bottom: 74px;
+  }
+
+  .modal-window {
+    max-height: 94vh;
+  }
+}

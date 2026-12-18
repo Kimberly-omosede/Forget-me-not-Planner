@@ -1,0 +1,216 @@
+/* ==========================================================================
+   FORGET-ME-NOT PLANNER — CSS VARIABLES & THEME ENGINE
+   Luxury, Feminine, Sophisticated Productivity Interface
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  /* Default Theme: Forget-Me-Not Classic (Soft Lavender & Gold) */
+  --primary: #8372b6;
+  --primary-hover: #7160a3;
+  --primary-active: #5f4e91;
+  --primary-light: #f2eefa;
+  --primary-lightest: #fbf9ff;
+  --primary-rgb: 131, 114, 182;
+
+  --secondary: #e8a2a8;
+  --secondary-hover: #db8a91;
+  --secondary-light: #fdf2f3;
+  --secondary-rgb: 232, 162, 168;
+
+  --gold: #cba258;
+  --gold-hover: #b78f45;
+  --gold-light: #faf5ea;
+  --gold-glow: rgba(203, 162, 88, 0.35);
+
+  --sage: #7da58e;
+  --sage-light: #eff6f2;
+
+  --sky: #7ba5d8;
+  --sky-light: #eff5fc;
+
+  /* Neutrals & Surfaces (Light Mode) */
+  --bg-page: #f9f8f5;
+  --bg-gradient: linear-gradient(135deg, #fbf9f6 0%, #f4eff8 45%, #fef3f4 100%);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-secondary: #f6f4f1;
+  --surface-tertiary: #edeae4;
+  --surface-glass: rgba(255, 255, 255, 0.65);
+  --surface-border: rgba(214, 204, 226, 0.45);
+  --surface-border-subtle: rgba(214, 204, 226, 0.25);
+
+  /* Text Colors */
+  --text-primary: #2d2638;
+  --text-secondary: #655d72;
+  --text-muted: #958c9f;
+  --text-light: #ffffff;
+
+  /* Status Colors */
+  --status-urgent: #d95368;
+  --status-urgent-bg: #fdf0f2;
+  --status-high: #e28a47;
+  --status-high-bg: #fff5ed;
+  --status-medium: #748bc8;
+  --status-medium-bg: #f0f4fd;
+  --status-low: #5a9e7d;
+  --status-low-bg: #eef7f2;
+  --status-success: #4ea87d;
+  --status-success-bg: #edf8f2;
+  --status-warning: #e5a43b;
+  --status-warning-bg: #fef8ed;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(60, 40, 80, 0.05);
+  --shadow-sm: 0 4px 12px rgba(90, 70, 115, 0.06);
+  --shadow-md: 0 8px 24px rgba(85, 65, 110, 0.08), 0 2px 6px rgba(85, 65, 110, 0.04);
+  --shadow-lg: 0 16px 38px rgba(75, 55, 100, 0.1), 0 4px 12px rgba(75, 55, 100, 0.05);
+  --shadow-xl: 0 24px 54px rgba(65, 45, 90, 0.14), 0 8px 18px rgba(65, 45, 90, 0.06);
+  --shadow-glow: 0 0 24px rgba(131, 114, 182, 0.22);
+  --shadow-gold: 0 6px 20px rgba(203, 162, 88, 0.25);
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
+  --sidebar-width: 275px;
+  --sidebar-collapsed-width: 78px;
+  --header-height: 72px;
+  --max-content-width: 1440px;
+}
+
+/* ==========================================================================
+   PALETTES / THEMES
+   ========================================================================== */
+
+/* Theme: Rose Quartz & Velvet */
+[data-palette="rose"] {
+  --primary: #c96b7d;
+  --primary-hover: #b45769;
+  --primary-active: #9e4355;
+  --primary-light: #faeef1;
+  --primary-lightest: #fff8f9;
+  --primary-rgb: 201, 107, 125;
+  --secondary: #e8a5a5;
+  --gold: #d4a373;
+  --bg-gradient: linear-gradient(135deg, #fff7f7 0%, #fdf0f3 45%, #fcf4f5 100%);
+  --shadow-glow: 0 0 24px rgba(201, 107, 125, 0.22);
+}
+
+/* Theme: Golden Champagne */
+[data-palette="gold"] {
+  --primary: #b88b4a;
+  --primary-hover: #a37637;
+  --primary-active: #8e6225;
+  --primary-light: #fbf5ec;
+  --primary-lightest: #fdfaf5;
+  --primary-rgb: 184, 139, 74;
+  --secondary: #d4af37;
+  --gold: #b88b4a;
+  --bg-gradient: linear-gradient(135deg, #fdfaf6 0%, #faf3e8 45%, #fdf8ee 100%);
+  --shadow-glow: 0 0 24px rgba(184, 139, 74, 0.22);
+}
+
+/* Theme: Sage & Blossom */
+[data-palette="sage"] {
+  --primary: #5c8c72;
+  --primary-hover: #4a785f;
+  --primary-active: #3a654e;
+  --primary-light: #edf5f0;
+  --primary-lightest: #f7faf8;
+  --primary-rgb: 92, 140, 114;
+  --secondary: #e5a4ad;
+  --gold: #c59f60;
+  --bg-gradient: linear-gradient(135deg, #f7f9f7 0%, #edf4ef 45%, #fbf5f7 100%);
+  --shadow-glow: 0 0 24px rgba(92, 140, 114, 0.22);
+}
+
+/* ==========================================================================
+   DARK MODE — LUXURY VELVET & OBSIDIAN
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg-page: #15131b;
+  --bg-gradient: linear-gradient(135deg, #16131c 0%, #1e1927 45%, #221a24 100%);
+  --surface: rgba(32, 27, 43, 0.78);
+  --surface-solid: #211c2c;
+  --surface-secondary: #2a2438;
+  --surface-tertiary: #352d47;
+  --surface-glass: rgba(33, 28, 44, 0.65);
+  --surface-border: rgba(142, 126, 179, 0.24);
+  --surface-border-subtle: rgba(142, 126, 179, 0.12);
+
+  --text-primary: #f5f2fa;
+  --text-secondary: #beb6cb;
+  --text-muted: #847a96;
+
+  --primary: #a191d4;
+  --primary-hover: #b4a6e3;
+  --primary-active: #c5bbf0;
+  --primary-light: #2c253d;
+  --primary-lightest: #221c30;
+  --primary-rgb: 161, 145, 212;
+
+  --secondary: #f0a8b0;
+  --secondary-light: #38252b;
+
+  --gold: #dfb96c;
+  --gold-light: #352d1d;
+  --gold-glow: rgba(223, 185, 108, 0.35);
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+  --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 0 28px rgba(161, 145, 212, 0.3);
+
+  --status-urgent-bg: #381a20;
+  --status-high-bg: #3b281b;
+  --status-medium-bg: #1c263c;
+  --status-low-bg: #193126;
+  --status-success-bg: #173225;
+  --status-warning-bg: #382914;
+}
+
+/* Palette: Midnight Bloom */
+[data-theme="dark"][data-palette="midnight"] {
+  --bg-page: #0f0d14;
+  --bg-gradient: linear-gradient(135deg, #0e0c14 0%, #171120 45%, #190f1b 100%);
+  --surface: rgba(25, 20, 34, 0.82);
+  --surface-solid: #1c1626;
+  --primary: #b49ee8;
+  --secondary: #f29bb0;
+}
+
+/* Palette: Celestial Starlight (Dark Navy & Gold) */
+[data-theme="dark"][data-palette="celestial"] {
+  --bg-page: #0c121e;
+  --bg-gradient: linear-gradient(135deg, #0b111c 0%, #121c2e 45%, #17243c 100%);
+  --surface: rgba(20, 31, 48, 0.82);
+  --surface-solid: #152236;
+  --surface-secondary: #1d2e48;
+  --surface-tertiary: #273b5a;
+  --surface-border: rgba(144, 175, 224, 0.2);
+  --primary: #86aff0;
+  --primary-hover: #9ec2fa;
+  --primary-light: #1b2d49;
+  --primary-rgb: 134, 175, 240;
+  --secondary: #e0b4c8;
+  --gold: #f2c76a;
+}
